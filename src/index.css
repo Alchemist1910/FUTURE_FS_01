@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #0C0C0C;
+  --color-bg-secondary: #121212;
+  --color-text-primary: #F3F3F3;
+  --color-text-secondary: #A0A0A0;
+  --color-accent: #FFFFFF;
+
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+}
+
+@layer base {
+  * {
+    @apply border-white/10;
+  }
+  
+  html {
+    @apply scroll-smooth bg-[#0C0C0C] text-[#F3F3F3] antialiased selection:bg-white selection:text-black;
+  }
+
+  body {
+    @apply font-sans;
+  }
+}
+
+@layer utilities {
+  .text-reveal-wrapper {
+    @apply overflow-hidden block;
+  }
+  
+  .text-reveal-inner {
+    @apply inline-block;
+  }
+
+  .folio-border {
+    @apply border-b border-white/10;
+  }
+  
+  .hover-underline-anim {
+    @apply relative after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-full after:origin-bottom-right after:scale-x-0 after:bg-white after:transition-transform after:duration-500 hover:after:origin-bottom-left hover:after:scale-x-100;
+  }
+}
+
+/* Lenis Recommended Styles */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
